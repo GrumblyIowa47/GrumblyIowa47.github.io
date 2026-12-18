@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James Ancheta</title>
+<meta name="claude:search" content="A one-page personal portfolio for a BSIT student with a dark full-screen photo header that the content slides up over as you scroll. It covers a construction management system for attendance and payroll, a crash-detecting smart helmet thesis, Linux and AWS server labs, an about section and contact links. Sleek light grey and white below with black table headers, coloured top borders, outlined badges and smooth scroll-in animations, like a modern developer portfolio.">
+<meta name="description" content="James Douglas Ancheta, BSIT student at Ateneo de Davao University. Project Lead for the construction management system at Mjolnir Engineering Services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --bg:#f7f8fa;--ink:#141414;--mute:#5f646b;--faint:#979ca3;--line:#e2e4e8;--row:#eef0f2;--black:#161618;
+  --blue:#5b7fd1;--blue-t:#2f55b0;--blue-b:#eef2fc;--blue-l:#c3d1f1;
+  --green:#5f9e6c;--green-t:#2d7a3e;--green-b:#eef7f0;--green-l:#c4e0ca;
+  --gold:#cfa046;--gold-t:#94650f;--gold-b:#fdf6e6;--gold-l:#efd9a8;
+  --red:#c44545;--red-t:#ad2b2b;--red-b:#fdefef;--red-l:#f1c6c6;
+  --purple:#7f63c8;--purple-t:#6646b6;--purple-b:#f4f0fd;--purple-l:#d8cdf3;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--black);color:var(--ink);font:15.5px/1.65 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;line-height:1.1}
+p{margin:0 0 12px;max-width:66ch}
+.cap{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.wrap{max-width:960px;margin:0 auto;padding-inline:max(5vw,18px)}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:10;color:#fff;transition:background-color .5s var(--ease),color .5s var(--ease),box-shadow .5s var(--ease),backdrop-filter .5s}
+header.solid{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header .wrap{max-width:1160px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:14px;letter-spacing:.08em;text-decoration:none}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav a{text-decoration:none;font-size:13.5px;padding:8px 11px;white-space:nowrap;opacity:.78;position:relative;transition:opacity .35s var(--ease)}
+nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+nav a:hover{opacity:1}
+nav a:hover::after{transform:scaleX(1)}
+
+/* ---------- hero (sticky, content slides over it) ---------- */
+.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--black);color:#fff}
+.hero .pic{position:absolute;inset:0 0 0 auto;width:58%;transform:scale(calc(1 + var(--p,0)*.08));transform-origin:60% 40%;filter:brightness(calc(1 - var(--p,0)*.55));will-change:transform}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--black) 0%,rgba(22,22,24,.55) 28%,rgba(22,22,24,0) 60%),linear-gradient(0deg,rgba(22,22,24,.7),rgba(22,22,24,0) 35%)}
+.hero .txt{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;max-width:1160px;margin:0 auto;padding-inline:max(5vw,18px);transform:translateY(calc(var(--p,0)*-70px));opacity:calc(1 - var(--p,0)*1.4)}
+.hero .cap{color:#a9adb3}
+.hero h1{font-size:clamp(34px,5vw,54px);font-weight:700;letter-spacing:-.035em;margin:14px 0 14px;max-width:11ch}
+.hero .lead{font-size:clamp(15.5px,1.4vw,17px);color:#c9ccd0;max-width:38ch;margin-bottom:26px}
+.hero .lead b{color:#fff;font-weight:600}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:1;color:#9a9ea4;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:calc(1 - var(--p,0)*3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-hint i{width:1px;height:28px;background:linear-gradient(#9a9ea4,transparent);animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;font-weight:600;font-size:13.5px;text-decoration:none;border:1px solid #fff;background:#fff;color:var(--ink);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .35s var(--ease),color .35s var(--ease)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.btn.ghost:hover{background:#fff;color:var(--ink)}
+
+/* ---------- sheet that slides over the hero ---------- */
+.sheet{position:relative;z-index:2;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -24px 60px rgba(0,0,0,.35);overflow:hidden}
+
+.strip{background:#fff;border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip .wrap>div{padding:24px 0 22px 20px;border-left:1px solid var(--line)}
+.strip .wrap>div:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font:700 clamp(20px,2.4vw,26px)/1 var(--mono)}
+.strip span{display:block;margin-top:8px;color:var(--faint);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+section{padding-block:clamp(52px,7vw,84px);border-bottom:1px solid var(--line)}
+section.white{background:#fff}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sh .cap{color:var(--faint);display:block;margin-bottom:10px}
+.sh h2{font-size:clamp(23px,2.8vw,30px);font-weight:700;letter-spacing:-.025em}
+.sh p{margin:10px 0 0;color:var(--mute)}
+.intro{color:#33373c;margin-bottom:28px}
+
+.badge{display:inline-block;padding:2px 9px;border:1px solid;font-size:12.5px;font-weight:600;white-space:nowrap;line-height:1.55;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.badge:hover{transform:translateY(-2px);box-shadow:0 6px 14px -6px rgba(0,0,0,.25)}
+.b-green{color:var(--green-t);background:var(--green-b);border-color:var(--green-l)}
+.b-blue{color:var(--blue-t);background:var(--blue-b);border-color:var(--blue-l)}
+.b-gold{color:var(--gold-t);background:var(--gold-b);border-color:var(--gold-l)}
+.b-purple{color:var(--purple-t);background:var(--purple-b);border-color:var(--purple-l)}
+.b-grey{color:#5d6168;background:#f3f4f6;border-color:#dadce0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+
+/* lift: everything that is a box */
+.lift{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.lift:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.28)}
+
+figure{margin:0 0 32px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--black);overflow:hidden}
+figure .hd{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line)}
+figure .hd small{color:var(--faint);font-size:12.5px}
+figure .im{overflow:hidden}
+figure img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
+figure:hover img{transform:scale(1.025)}
+figcaption{padding:11px 16px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--black);padding:18px 20px 12px}
+.card .cap{display:block;color:#2a2d31;margin-bottom:10px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{position:relative;padding:7px 0 7px 18px;border-top:1px solid var(--row);font-size:14.5px}
+.card li:first-child{border-top:0;padding-top:0}
+.card li::before{content:"";position:absolute;left:1px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.card li:first-child::before{top:8px}
+.card p{font-size:14.5px}
+.t-blue{border-top-color:var(--blue)}.t-green{border-top-color:var(--green)}.t-gold{border-top-color:var(--gold)}.t-red{border-top-color:var(--red)}.t-purple{border-top-color:var(--purple)}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--black);padding:14px 16px}
+.stat .cap{display:block;color:#2a2d31;font-size:10.5px}
+.stat b{display:block;font:700 clamp(20px,2.2vw,24px)/1.1 var(--mono);margin-top:10px}
+.note{background:var(--blue-b);border:1px solid var(--blue-l);color:var(--blue-t);padding:10px 14px;font-size:13.5px;margin:0 0 28px;max-width:none}
+
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);margin-bottom:32px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead th{background:var(--black);color:#fff;text-align:left;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;white-space:nowrap}
+tbody tr{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+tbody tr:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(0,0,0,.22);position:relative;z-index:2}
+tbody td{padding:12px 16px;border-bottom:1px solid var(--row);vertical-align:top;background:#fff}
+tbody tr:last-child td{border-bottom:0}
+tbody td:first-child{border-left:3px solid var(--black);font-weight:600;white-space:nowrap}
+tr.l-blue td:first-child{border-left-color:var(--blue)}tr.l-green td:first-child{border-left-color:var(--green)}tr.l-gold td:first-child{border-left-color:var(--gold)}tr.l-red td:first-child{border-left-color:var(--red)}tr.l-purple td:first-child{border-left-color:var(--purple)}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px)}
+.sub{display:block;color:var(--faint);margin:22px 0 10px}
+.list{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line)}
+.list li{padding:13px 16px;border-top:1px solid var(--row);border-left:3px solid var(--black);background:#fff;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.list li:hover{transform:translateX(4px);box-shadow:0 10px 24px -14px rgba(0,0,0,.25);position:relative;z-index:1}
+.list li:first-child{border-top:0}
+.list li b{display:block;font-weight:600;font-size:14.5px}
+.list li span{color:var(--mute);font-size:13.5px}
+.list .l-green{border-left-color:var(--green)}.list .l-gold{border-left-color:var(--gold)}.list .l-purple{border-left-color:var(--purple)}.list .l-blue{border-left-color:var(--blue)}
+
+.contact{background:var(--black);color:#fff;border-bottom:0}
+.contact .sh .cap{color:#8f9399}
+.contact .sh p{color:#c1c4c8}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.links a{display:block;padding:16px 18px;text-decoration:none;border:1px solid #2e2e32;border-top:3px solid var(--blue);background:#1d1d20;transition:transform .5s var(--ease),background-color .5s var(--ease),box-shadow .5s var(--ease)}
+.links a:nth-child(2){border-top-color:var(--purple)}.links a:nth-child(3){border-top-color:var(--green)}.links a:nth-child(4){border-top-color:var(--gold)}
+.links a:hover{transform:translateY(-4px);background:#26262a;box-shadow:0 18px 36px -16px rgba(0,0,0,.7)}
+.links .cap{display:block;color:#9fa3a9;font-size:10.5px}
+.links b{display:block;font-weight:500;margin-top:6px;overflow-wrap:anywhere;font-size:14px}
+footer{background:var(--black);color:#7f8389;font-size:12.5px;border-top:1px solid #2a2a2d}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px}
+
+/* ---------- scroll reveal ---------- */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.js .rv.zoom{transform:translateY(32px) scale(.94)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.done{transition:transform .5s var(--ease),box-shadow .5s var(--ease),background-color .5s var(--ease)}
+.js .rv.done.lift:hover,.js .links a.rv.done:hover{transform:translateY(-4px)}
+
+@media(max-width:760px){
+  .hero .pic{width:100%;opacity:.9}
+  .hero .pic::after{background:linear-gradient(0deg,var(--black) 8%,rgba(22,22,24,.75) 42%,rgba(22,22,24,.1) 75%)}
+  .hero .txt{justify-content:flex-end;padding-bottom:64px}
+  .scroll-hint{display:none}
+  .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip .wrap>div:nth-child(3){border-left:0;padding-left:0}
+  .strip .wrap>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .about{grid-template-columns:minmax(0,1fr)}
+  nav a{padding:8px 7px;font-size:12.5px}
+  nav a::after{left:7px;right:7px}
+}
+@media(max-width:600px){
+  .stack thead{display:none}
+  .stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--row);border-left:3px solid var(--black);background:#fff}
+  .stack tr.l-blue{border-left-color:var(--blue)}.stack tr.l-green{border-left-color:var(--green)}.stack tr.l-gold{border-left-color:var(--gold)}.stack tr.l-red{border-left-color:var(--red)}.stack tr.l-purple{border-left-color:var(--purple)}
+  .stack td{display:block;border:0!important;padding:2px 14px;white-space:normal!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .rv{opacity:1;transform:none}
+  .hero .pic,.hero .txt{transform:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top">JAMES ANCHETA</a>
+    <nav aria-label="Sections">
+      <a href="#mjolnir">Mjolnir</a>
+      <a href="#helmet">Capstone</a>
+      <a href="#labs">Labs</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero" id="hero">
+  <div class="pic"><img src="img/james.webp" width="1400" height="1443" alt="James Ancheta in a black leather jacket against a wall covered in gig posters and graffiti"></div>
+  <div class="txt">
+    <span class="cap">BS Information Technology · Ateneo de Davao University</span>
+    <h1>James Douglas Ancheta</h1>
+    <p class="lead"><b>Project Lead</b> for the construction management system at <b>Mjolnir Engineering Services</b>. The office runs attendance and payroll for its sites on it every day.</p>
+    <div class="btns">
+      <a class="btn" href="James_Ancheta_Resume.pdf" target="_blank" rel="noopener">↓ Resume</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/james-douglas-ancheta" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/GrumblyIowa47" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Scroll<i></i></div>
+</div>
+
+<div class="sheet">
+<div class="strip" aria-label="Mjolnir system in numbers">
+  <div class="wrap">
+    <div class="rv"><b>5</b><span>Projects tracked</span></div>
+    <div class="rv" style="--d:.08s"><b>67</b><span>Workers on the system</span></div>
+    <div class="rv" style="--d:.16s"><b>1,000+</b><span>Attendance records</span></div>
+    <div class="rv" style="--d:.24s"><b>27</b><span>Payroll runs</span></div>
+  </div>
+</div>
+
+<!-- MJOLNIR -->
+<section id="mjolnir">
+  <div class="wrap">
+    <div class="sh rv">
+      <div>
+        <span class="cap">Mjolnir Engineering Services · Jan 2026 to present</span>
+        <h2>Construction Management System</h2>
+      </div>
+      <span class="badge b-green">Live</span>
+    </div>
+    <p class="intro rv">Mjolnir is a Davao City-based construction and hauling company. It takes on civil works, commercial and office renovations, road and drainage concreting, demolition and retail fit-outs across Davao City and nearby areas, plus hauling and delivery of materials and equipment. Its office logs each site's attendance in this system daily, and payroll is computed straight from it.</p>
+
+    <figure class="rv zoom lift">
+      <div class="hd"><span class="cap">Attendance</span><small>Sample data</small></div>
+      <div class="im"><img src="img/attendance.webp" width="1800" height="1016" alt="Mjolnir attendance screen for one site and day shift, with Present, Half Day and Absent buttons per worker and computed overtime, late and undertime hours"></div>
+      <figcaption>One site, one shift, one day. Late, undertime and overtime hours are worked out from each worker's time in and time out.</figcaption>
+    </figure>
+
+    <div class="grid" style="margin-bottom:32px">
+      <div class="card rv lift">
+        <span class="cap">My role</span>
+        <ul>
+          <li>Take requests from management and turn them into feature specs</li>
+          <li>Test each workflow against how the office actually runs, and report bugs with screenshots</li>
+          <li>Decide when a feature is ready to ship</li>
+          <li>Run the GitHub repo and the deployment</li>
+        </ul>
+      </div>
+      <div class="card t-blue rv lift" style="--d:.1s">
+        <span class="cap">How it runs</span>
+        <ul>
+          <li>React front end, Laravel (PHP) back end, MariaDB database</li>
+          <li>Hosted on an in-house Windows server (XAMPP)</li>
+          <li>GitHub Actions deploys on every push to main</li>
+          <li>Remote access over a private VPN</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tw rv">
+      <table class="stack">
+        <thead><tr><th>Module</th><th>What it handles</th></tr></thead>
+        <tbody>
+          <tr class=""><td>Dashboard</td><td>Today's attendance, unpaid payrolls, active projects, expenses and loans at a glance, plus a list of what needs attention</td></tr>
+          <tr class="l-blue"><td>Projects</td><td>Each site's status, budget, start and end dates, documents and extensions</td></tr>
+          <tr class="l-green"><td>Workers</td><td>Site manpower list with position, daily and overtime rate, assigned project and status</td></tr>
+          <tr class="l-green"><td>Employees</td><td>Office staff roster</td></tr>
+          <tr class="l-green"><td>Attendance</td><td>Day and night shifts, late after a 5-minute grace period, undertime, overtime and half-day rules, with time-in and time-out photos</td></tr>
+          <tr class="l-green"><td>Worker Payroll</td><td>Weekly and pakyaw (per-job) payroll pulled from attendance, with cash advances and overtime pay</td></tr>
+          <tr class="l-green"><td>Employee Payroll</td><td>Office staff payroll with SSS, PhilHealth and Pag-IBIG deductions</td></tr>
+          <tr class="l-gold"><td>Expenses</td><td>Company spending, tracked month by month</td></tr>
+          <tr class="l-gold"><td>Loans</td><td>Payables ledger with balances and due dates</td></tr>
+          <tr class="l-gold"><td>Bank Accounts</td><td>Cash in and cash out for each account</td></tr>
+          <tr class="l-blue"><td>Inventory</td><td>Materials and equipment on hand</td></tr>
+          <tr class="l-purple"><td>Exports</td><td>PDF and Excel files the office can print or send</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="rv zoom lift" style="margin-bottom:0">
+      <div class="hd"><span class="cap">Worker payroll</span><small>Sample data</small></div>
+      <div class="im"><img src="img/payroll.webp" width="1800" height="1021" loading="lazy" alt="Mjolnir weekly worker payroll table with daily earnings, cash advance deductions, overtime pay and net pay per worker"></div>
+      <figcaption>A week's payroll pulled from attendance. Days already paid on a pakyaw sheet are marked so they aren't counted twice. Screenshots use sample names and amounts.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- HELMET -->
+<section id="helmet" class="white">
+  <div class="wrap">
+    <div class="sh rv">
+      <div>
+        <span class="cap">Undergraduate thesis · AdDU · 2025</span>
+        <h2>S.H.I.E.L.D. Smart Helmet</h2>
+      </div>
+      <span class="badge b-green">Defended and accepted</span>
+    </div>
+    <p class="intro rv">A motorcycle helmet that detects a crash and texts the rider's GPS location to emergency contacts, with no internet or phone needed. It runs on an ESP32 with an ADXL335 accelerometer, a NEO-M8N GPS and a SIM7600G cellular module.</p>
+
+    <div class="stats">
+      <div class="stat t-green rv lift"><span class="cap">Impacts detected</span><b>25 / 25</b></div>
+      <div class="stat t-blue rv lift" style="--d:.07s"><span class="cap">Alerts sent</span><b>9 / 9</b></div>
+      <div class="stat t-gold rv lift" style="--d:.14s"><span class="cap">Impact to SMS</span><b>~10 s</b></div>
+      <div class="stat t-purple rv lift" style="--d:.21s"><span class="cap">Avg GPS error</span><b>~9 m</b></div>
+    </div>
+    <p class="note rv">These come from controlled lab tests with simulated impacts, not real crashes.</p>
+
+    <div class="grid">
+      <div class="card rv lift">
+        <span class="cap">My part · team of three</span>
+        <ul>
+          <li>Kept the team on schedule through both capstone terms</li>
+          <li>Bought and managed parts on a ₱7,172 budget</li>
+          <li>Wrote the documentation, including the final manuscript and test logs</li>
+        </ul>
+      </div>
+      <div class="card t-red rv lift" style="--d:.1s">
+        <span class="cap">What went wrong</span>
+        <p>Our first parts, a SIM800L and a NEO-6M, couldn't hold a signal, and the SIM800L only works on 2G. I swapped in the SIM7600G and NEO-M8N and we still stayed within budget.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LABS -->
+<section id="labs">
+  <div class="wrap">
+    <div class="sh rv">
+      <div>
+        <span class="cap">Systems Administration and Maintenance · AdDU · 2026</span>
+        <h2>Server labs</h2>
+      </div>
+      <div class="chips"><span class="badge b-grey">Individual</span><span class="badge b-purple">AI-assisted</span></div>
+    </div>
+    <p class="intro rv">One Ubuntu server, kept running and changed over ten labs, plus a short run on AWS.</p>
+    <div class="tw rv" style="margin-bottom:0">
+      <table class="stack">
+        <thead><tr><th>Lab</th><th>What I did</th></tr></thead>
+        <tbody>
+          <tr class="l-green"><td>Ubuntu on VMware</td><td>Users and groups, a second disk mounted through fstab, SSH and SFTP, MariaDB, a cron health check every 5 minutes, UFW, and a backup I actually restored from</td></tr>
+          <tr class="l-gold"><td>AWS EC2</td><td>Amazon Linux server with SSH locked to my IP, a page served with Apache, broken and brought back, then torn down for $0.14 of credit</td></tr>
+          <tr class="l-red"><td>Final practical</td><td>Traced a database outage to a disabled MariaDB service using journalctl and ss, fixed it, and wrote the incident report</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="white">
+  <div class="wrap">
+    <div class="sh rv">
+      <div>
+        <span class="cap">About</span>
+        <h2>Outside of that</h2>
+      </div>
+    </div>
+    <div class="about">
+      <div class="rv">
+        <p>At school I was a Productions Officer for ACCESS, the Computer Studies cluster's academic org, and I play guitar for CS Echoes, the cluster's band. At work I'm the IT Specialist for Mjolnir Engineering Services, so anything tech in the company goes through me. Outside all that, I'm a musician and have played in a few bands over the years.</p>
+        <span class="cap sub">Tools I use</span>
+        <div class="chips">
+          <span class="badge b-blue">React</span><span class="badge b-blue">Laravel</span><span class="badge b-blue">MariaDB</span><span class="badge b-blue">Git and GitHub</span><span class="badge b-blue">GitHub Actions</span>
+          <span class="badge b-green">Linux</span><span class="badge b-green">AWS EC2</span><span class="badge b-green">VMware</span><span class="badge b-green">Apache</span>
+          <span class="badge b-purple">VS Code</span><span class="badge b-purple">Claude</span><span class="badge b-purple">ChatGPT</span>
+        </div>
+        <span class="cap sub">Languages</span>
+        <div class="chips"><span class="badge b-gold">English</span><span class="badge b-gold">Filipino</span><span class="badge b-gold">Bisaya</span></div>
+      </div>
+      <ul class="list rv" style="--d:.1s">
+        <li class="l-green"><b>ACCESS · Former Productions Officer</b><span>The Computer Studies cluster's academic org. Helped produce and run events for CS and IT students.</span></li>
+        <li class="l-gold"><b>CS Echoes · Guitarist</b><span>The cluster's band and talent group.</span></li>
+        <li class="l-purple"><b>Google I/O Extended Davao 2024</b><span>Attended sessions on Flutter, generative AI, Vertex AI and accessible UI.</span></li>
+        <li class="l-blue"><b>Honors</b><span>President's Lister in first year, Dean's Lister in third and fourth year.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sh rv">
+      <div>
+        <span class="cap">Contact</span>
+        <h2>Get in touch</h2>
+        <p>Email is the fastest way to reach me.</p>
+      </div>
+    </div>
+    <div class="links">
+      <a class="rv" href="mailto:james.douglas.ancheta@gmail.com"><span class="cap">Email</span><b>james.douglas.ancheta@gmail.com</b></a>
+      <a class="rv" style="--d:.07s" href="https://www.linkedin.com/in/james-douglas-ancheta" target="_blank" rel="noopener"><span class="cap">LinkedIn</span><b>james-douglas-ancheta</b></a>
+      <a class="rv" style="--d:.14s" href="https://github.com/GrumblyIowa47" target="_blank" rel="noopener"><span class="cap">GitHub</span><b>GrumblyIowa47</b></a>
+      <a class="rv" style="--d:.21s" href="James_Ancheta_Resume.pdf" target="_blank" rel="noopener"><span class="cap">Resume</span><b>Download PDF ↓</b></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>James Douglas Ancheta · Davao City</span><span>Photo by @andrewsqcriz</span></div></footer>
+</div>
+</main>
+
+<script>
+{
+  const hero=document.getElementById('hero');
+  const hdr=document.getElementById('hdr');
+  let ticking=false;
+  const onScroll=()=>{
+    const h=hero.offsetHeight||1;
+    const p=Math.min(Math.max(scrollY/h,0),1);
+    hero.style.setProperty('--p',p.toFixed(3));
+    hdr.classList.toggle('solid',scrollY>h-70);
+    ticking=false;
+  };
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+
+  const items=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    const revealObs=new IntersectionObserver(es=>{
+      for(const e of es){if(e.isIntersecting){const t=e.target;t.classList.add('in');revealObs.unobserve(t);t.addEventListener('transitionend',ev=>{if(ev.target===t&&ev.propertyName==='transform')t.classList.add('done')},{once:false})}}
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    items.forEach(el=>revealObs.observe(el));
+  }else{items.forEach(el=>el.classList.add('in'))}
+}
+</script>
+</body>
+</html>
